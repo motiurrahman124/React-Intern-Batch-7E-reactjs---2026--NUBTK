@@ -41,6 +41,12 @@ function About() {
             .then(data => setProducts(data.products));
     }, [])
 
+    useEffect(() => {
+        fetch('http://localhost:5000/api/tasks')
+            .then(res => res.json())
+            .then(data => console.log(data));
+    }, [])
+
     function handleAddtoCart(product) {
         setCarts([...carts, product])
     }

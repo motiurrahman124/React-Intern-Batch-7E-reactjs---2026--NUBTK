@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { NavLink } from 'react-router';
 import Logo from '../assets/logo.png';
 import { GiHamburgerMenu } from "react-icons/gi";
 import { IoMdClose } from 'react-icons/io';
@@ -15,8 +16,10 @@ function Header2() {
                 <header class="flex justify-between items-center max-w-[1320px] mx-auto px-4">
                     <img src={Logo} alt="" class="w-[200px] h-fit" />
                     <ul class="md:flex hidden items-center gap-5 text-white">
-                        <li>Home</li>
-                        <li>About Us</li>
+                        <li><NavLink to="/" className={({ isActive }) => isActive ? "text-orange-400 font-semibold" : "hover:text-orange-300"}>Home</NavLink></li>
+                        <li><NavLink to="/about" className={({ isActive }) => isActive ? "text-orange-400 font-semibold" : "hover:text-orange-300"}>About Us</NavLink></li>
+                        <li><NavLink to="/tasks" className={({ isActive }) => isActive ? "text-orange-400 font-semibold" : "hover:text-orange-300"}>Tasks</NavLink></li>
+                        <li><NavLink to="/tasks-design" className={({ isActive }) => isActive ? "text-orange-400 font-semibold" : "hover:text-orange-300"}>Tasks Design</NavLink></li>
                         <li>Products<i class="fa-solid fa-angle-down"></i></li>
                         <li>Services</li>
                         <li>Blogs</li>
@@ -41,8 +44,10 @@ function Header2() {
                 {
                     show === true && (
                         <ul class=" px-4 text-lg font-semibold mt-5 space-y-3 text-white pb-4">
-                            <li>Home</li>
-                            <li>About Us</li>
+                            <li><NavLink to="/" onClick={() => setShow(false)} className={({ isActive }) => isActive ? "text-orange-400" : ""}>Home</NavLink></li>
+                            <li><NavLink to="/about" onClick={() => setShow(false)} className={({ isActive }) => isActive ? "text-orange-400" : ""}>About Us</NavLink></li>
+                            <li><NavLink to="/tasks" onClick={() => setShow(false)} className={({ isActive }) => isActive ? "text-orange-400" : ""}>Tasks</NavLink></li>
+                            <li><NavLink to="/tasks-design" onClick={() => setShow(false)} className={({ isActive }) => isActive ? "text-orange-400" : ""}>Tasks Design</NavLink></li>
                             <li>Products<i class="fa-solid fa-angle-down"></i></li>
                             <li>Services</li>
                             <li>Blogs</li>

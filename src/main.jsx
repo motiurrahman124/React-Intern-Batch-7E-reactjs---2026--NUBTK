@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
 import About from './pages/About.jsx'
 import Home from './pages/Home.jsx'
+import Tasks from './pages/Tasks.jsx'
+import TasksDesign from './pages/TasksDesign.jsx'
 import { BrowserRouter, Route, Routes } from "react-router";
 import MainLayout from './layouts/MainLayout.jsx'
 import AdminLayout from './layouts/AdminLayout.jsx'
@@ -18,6 +20,8 @@ createRoot(document.getElementById('root')).render(
         <Route path='/' element={<MainLayout />}>
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
+          <Route path="tasks" element={<Tasks />} />
+          <Route path="tasks-design" element={<TasksDesign />} />
         </Route>
 
         <Route path='/admin' element={<AdminLayout />}>
